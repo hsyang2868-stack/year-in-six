@@ -28,3 +28,11 @@
 - 사용자 GitHub 로그인 후 hsyang2868-stack/year-in-six Public 저장소 생성.
 - Git origin 연결. Git 푸시는 브라우저 로그인과 별도의 Git 인증이 필요해 현재 인증 대기.
 - 배포된 웹의 PDF 다운로드 자동화 도중 브라우저 연결이 끊겼습니다. 확인하지 않은 다운로드를 성공으로 기록하지 않습니다. 로컬 첫 버전 PDF와 수정 후 렌더 검증 결과는 유지합니다.
+
+## 2026-12-06 · GitHub 업로드 완료
+
+- 사용자 원문: “권한 승인 완료했어. 업로드까지 해줘.”
+- Git Credential Manager 인증 성공 후 기존 4개 커밋을 재작성 없이 origin/main에 업로드했습니다.
+- 로컬 HEAD와 GitHub 원격 SHA 일치, Public 상태와 저장소 파일 목록을 API·브라우저에서 확인했습니다.
+- 초기 Actions에서 JavaScript 검사는 성공했고 Pages 설정이 없어 배포 단계가 실패했습니다. Settings → Pages의 Source를 GitHub Actions로 설정해 해결하고 갱신 커밋으로 다시 실행합니다.
+- 오늘의 커밋 날짜는 여전히 1일입니다. 서로 다른 날짜 5일 조건은 남은 4일의 실제 작업으로 채워야 합니다.

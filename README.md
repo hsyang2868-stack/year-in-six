@@ -2,6 +2,9 @@
 
 초등 고학년이 자기 사진 6장과 회고를 넣어 210×210mm, 8쪽 PDF를 만드는 웹입니다. 로그인과 서버 API 없이 브라우저에서 동작합니다.
 
+- 공개 웹: https://year-in-six-2026-memories.bronze-basil-7835.chatgpt.site
+- 공개 저장소·작업 이력: https://github.com/hsyang2868-stack/year-in-six
+
 ## 실행
 
 Node.js가 있는 환경에서 이 폴더를 열고 `node server.mjs`를 실행한 뒤 http://127.0.0.1:4173 을 엽니다. 별도 패키지 설치는 필요하지 않습니다. `file://` 대신 HTTP로 실행하세요.

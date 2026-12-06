@@ -2,7 +2,7 @@
 
 - 앱 이름: 올해의 나 · 여섯 장의 기억
 - 배포 주소: https://year-in-six-2026-memories.bronze-basil-7835.chatgpt.site
-- GitHub 저장소: https://github.com/hsyang2868-stack/year-in-six (Public 생성 완료, Git 푸시 인증 대기)
+- GitHub 저장소: https://github.com/hsyang2868-stack/year-in-six (Public, 코드·기존 커밋 이력 업로드 완료)
 - 제작 시작일: 2026-12-06
 
 | 축 | 항목 | AI가 처음 준 것 | 내가 바꾼 것 | 바꾼 이유 |
