@@ -1,0 +1,4 @@
+let database;
+function open(){if(!database)database=new Promise((resolve,reject)=>{const r=indexedDB.open('year-in-six',1);r.onupgradeneeded=()=>r.result.createObjectStore('albums');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(new Error('다른 탭을 닫고 다시 시도해 주세요.'));});return database;}
+export async function readAlbum(){const db=await open();return new Promise((resolve,reject)=>{const tx=db.transaction('albums','readonly'),r=tx.objectStore('albums').get('current');r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error);});}
+export async function writeAlbum(album){const db=await open();return new Promise((resolve,reject)=>{const tx=db.transaction('albums','readwrite');tx.objectStore('albums').put(album,'current');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('저장 공간이 부족해요.'));});}
