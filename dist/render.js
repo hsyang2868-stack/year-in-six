@@ -1,4 +1,4 @@
-import {wrapText} from './core.js';
+import {wrapText,fitParagraph} from './core.js';
 const ink='#244f42',muted='#69776d',paper='#fffef9',peach='#edc0a3';
 const images=new Map();
 export async function loadImage(src){if(images.has(src))return images.get(src);const promise=new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(new Error('사진을 열 수 없어요. 다른 사진으로 바꿔 주세요.'));i.src=src;});images.set(src,promise);try{return await promise;}catch(e){images.delete(src);throw e;}}
@@ -7,6 +7,7 @@ export async function ensureFont(){await document.fonts.load('400 24px "Album Sa
 function font(c,size,weight=400){c.font=`${weight} ${size}px "Album Sans",sans-serif`;}
 function text(c,value,x,y,size=24,color=ink,weight=400){font(c,size,weight);c.fillStyle=color;c.fillText(value,x,y);}
 function paragraph(c,value,x,y,width,size=23,lineHeight=38,maxLines=12,color=ink){font(c,size);c.fillStyle=color;const lines=wrapText(c,value,width);if(lines.length>maxLines)throw new Error('글이 페이지를 넘어요. 줄바꿈을 줄이거나 조금 짧게 적어 주세요.');lines.forEach((line,i)=>c.fillText(line,x,y+i*lineHeight));return lines.length;}
+function fitted(c,value,x,y,width,height,size=23){const layout=fitParagraph(value,width,height,(s,n)=>{font(c,n);return c.measureText(s).width;},size);if(!layout)throw new Error('줄바꿈이 너무 많아요. 빈 줄을 줄인 뒤 다시 확인해 주세요.');font(c,layout.size);c.fillStyle=ink;layout.lines.forEach((line,i)=>c.fillText(line,x,y+i*layout.lineHeight));}
 function flower(c,x,y,r=23){c.save();c.translate(x,y);c.fillStyle=peach;for(let i=0;i<6;i++){c.rotate(Math.PI/3);c.beginPath();c.ellipse(0,-r*.65,r*.35,r*.7,0,0,Math.PI*2);c.fill();}c.fillStyle=paper;c.beginPath();c.arc(0,0,r*.25,0,Math.PI*2);c.fill();c.restore();}
 async function photo(c,m,x,y,w,h){
  c.fillStyle='#e8ede5';c.fillRect(x,y,w,h);
@@ -25,15 +26,15 @@ export async function renderPage(album,index,pixels=1240){
   paragraph(c,album.title||'나의 반짝이던 순간들',70,740,860,48,65,2,'#fffef9');text(c,album.name?`${album.name}의 한 해`:'나의 한 해',73,913,23,'#e7c8ac');
  }else if(index===7){
   text(c,'A LETTER TO MY FUTURE SELF',70,65,18,muted,500);flower(c,900,85,26);text(c,'조금 더 자란 나에게',70,136,46,ink,700);
-  c.fillStyle='#eef1e9';c.fillRect(70,240,860,286);text(c,'올해, 나는 이렇게 자랐어요',100,269,24,ink,700);paragraph(c,album.growth||'올해 새롭게 알게 된 나의 모습을 적어 보세요.',100,324,800,22,31,6);
-  c.fillStyle='#f8ece1';c.fillRect(70,556,860,300);text(c,'내년의 나에게 보내는 편지',100,587,24,ink,700);paragraph(c,album.letter||'내년의 나에게 전하고 싶은 말을 적어 보세요.',100,642,800,22,31,6);
+  c.fillStyle='#eef1e9';c.fillRect(70,240,860,286);text(c,'올해, 나는 이렇게 자랐어요',100,269,24,ink,700);fitted(c,album.growth||'올해 새롭게 알게 된 나의 모습을 적어 보세요.',100,324,800,180,22);
+  c.fillStyle='#f8ece1';c.fillRect(70,556,860,300);text(c,'내년의 나에게 보내는 편지',100,587,24,ink,700);fitted(c,album.letter||'내년의 나에게 전하고 싶은 말을 적어 보세요.',100,642,800,190,22);
   text(c,album.name?`${album.year}년의 ${album.name}가`:`${album.year}년의 내가`,70,918,20,muted);text(c,'08',900,923,17,muted);
  }else{
   const m=album.memories[index-1];text(c,`MEMORY ${String(index).padStart(2,'0')}  /  ${m.question}`,70,55,17,muted,500);flower(c,907,76,21);
   paragraph(c,m.title||'이 순간에 이름을 붙여 주세요',70,106,860,35,46,2,ink);
   await photo(c,m,70,214,860,420);
   c.fillStyle='#e5ecdf';const pillW=92;c.beginPath();c.roundRect(70,663,pillW,36,18);c.fill();text(c,m.emotion,88,669,17,ink,500);
-  paragraph(c,m.body||'이 사진 속에는 어떤 이야기가 있나요?\n나만의 기억을 천천히 꺼내 보세요.',70,731,860,23,33,5);
+  fitted(c,m.body||'이 사진 속에는 어떤 이야기가 있나요?\n나만의 기억을 천천히 꺼내 보세요.',70,731,860,185,23);
   c.fillStyle='#d9dfd5';c.fillRect(70,929,860,1);text(c,`${album.year} · ${album.name||'나'}의 여섯 장의 기억`,70,948,14,muted);text(c,String(index+1).padStart(2,'0'),905,947,15,muted);
  }
  return canvas;

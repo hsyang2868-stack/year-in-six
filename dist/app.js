@@ -4,13 +4,13 @@ import {renderPage,loadImage,clearImages,downloadBlob,jpegBytes} from './render.
 import {makePDF} from './pdf.js';
 import {demoAlbum} from './demo.js';
 const main=document.querySelector('main'),header=document.querySelector('#header-actions');
-let album=createAlbum(),hasSaved=false,view='home',step=0,page=0,saveTimer,previewTimer,previewToken=0,saveQueue=Promise.resolve(),uploadTarget=null,busy=false,lastSaveError=false;
+let album=createAlbum(),hasSaved=false,view='home',step=0,page=0,saveTimer,previewTimer,previewToken=0,saveQueue=Promise.resolve(),uploadTarget=null,busy=false,lastSaveError=false,pendingSave=false;
 const pageName=i=>i===0?'표지':i===7?'편지':`기억 ${i}`;
 const meaningful=a=>a.name||a.memories.some(m=>m.photo||m.body||m.title)||a.growth||a.letter;
 function toast(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('visible'),5500);}
 async function confirmChange(title){const d=document.querySelector('#confirm-dialog');document.querySelector('#confirm-title').textContent=title;d.showModal();return new Promise(resolve=>d.addEventListener('close',()=>resolve(d.returnValue==='ok'),{once:true}));}
-function save(){album.updatedAt=new Date().toISOString();clearTimeout(saveTimer);setSaveStatus('저장 중…');saveTimer=setTimeout(flushSave,500);}
-function flushSave(){clearTimeout(saveTimer);const snapshot=structuredClone(album);saveQueue=saveQueue.catch(()=>{}).then(async()=>{try{await writeAlbum(snapshot);hasSaved=true;lastSaveError=false;setSaveStatus('이 기기에 자동 저장됨');}catch{lastSaveError=true;setSaveStatus('자동 저장 실패 · 작업 파일로 저장해 주세요',true);toast('브라우저 저장 공간을 사용할 수 없어요. 상단의 작업 저장을 눌러 파일로 간직해 주세요.');}});return saveQueue;}
+function save(){album.updatedAt=new Date().toISOString();pendingSave=true;clearTimeout(saveTimer);setSaveStatus('저장 중…');saveTimer=setTimeout(flushSave,500);}
+function flushSave(){clearTimeout(saveTimer);const snapshot=structuredClone(album);saveQueue=saveQueue.catch(()=>{}).then(async()=>{try{await writeAlbum(snapshot);hasSaved=true;lastSaveError=false;if(snapshot.updatedAt===album.updatedAt)pendingSave=false;setSaveStatus(pendingSave?'저장 중…':'이 기기에 자동 저장됨');}catch{lastSaveError=true;setSaveStatus('자동 저장 실패 · 작업 파일로 저장해 주세요',true);toast('브라우저 저장 공간을 사용할 수 없어요. 상단의 작업 저장을 눌러 파일로 간직해 주세요.');}});return saveQueue;}
 function setSaveStatus(message,error=false){const el=document.querySelector('#save-status');if(el){el.textContent=message;el.classList.toggle('error',error);}}
 function focusMain(){main.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
 function render(){previewToken++;clearTimeout(previewTimer);header.innerHTML=view==='home'?'<button class="button quiet" data-action="restore">작업 불러오기</button>':'<button class="button quiet" data-action="backup">작업 저장</button><button class="button quiet" data-action="restore">불러오기</button>';if(view==='home')renderHome();else renderEditor();}
@@ -79,6 +79,7 @@ async function exportPDF(){
 }
 document.addEventListener('click',async event=>{
  const b=event.target.closest('button');if(!b||busy)return;
+ const invalid=document.querySelector('.form-panel :is(input,textarea):invalid');if(invalid&&(b.dataset.step!==undefined||b.dataset.page!==undefined||['next','previous'].includes(b.dataset.action))){invalid.reportValidity();return;}
  if(b.dataset.step!==undefined){goStep(Number(b.dataset.step));return;}
  if(b.dataset.page!==undefined){choosePage(Number(b.dataset.page));return;}
  if(b.dataset.upload!==undefined){uploadTarget=Number(b.dataset.upload);document.querySelector('#photo-files').multiple=false;document.querySelector('#photo-files').click();return;}
@@ -100,7 +101,7 @@ document.addEventListener('click',async event=>{
  if(action==='export')await exportPDF();
 });
 document.addEventListener('input',event=>{
- const el=event.target,key=el.dataset.field;if(!key||busy)return;
+ const el=event.target,key=el.dataset.field;if(!key||busy||event.isComposing)return;
  let value=el.value;
  if(el.dataset.max){const max=Number(el.dataset.max);value=trimTo(value,max);if(value!==el.value)el.value=value;const indicator=document.querySelector(`[data-count="${key}"]`);if(indicator)indicator.textContent=`${count(value)} / ${max}`;}
  if(key==='year'){const n=Number(value);el.setCustomValidity(Number.isInteger(n)&&n>=2000&&n<=2100?'':'2000부터 2100 사이의 연도를 적어 주세요.');if(!el.checkValidity())return;album.year=n;}
@@ -109,6 +110,7 @@ document.addEventListener('input',event=>{
  else{album.memories[page-1][key]=['positionX','positionY'].includes(key)?Number(value):value;if(key==='question')document.querySelector('#starter').textContent=`이렇게 시작해 봐요: “${STARTERS[QUESTIONS.indexOf(value)]}”`;}
  save();schedulePreview();
 });
+document.addEventListener('compositionend',event=>{if(event.target.dataset.field)event.target.dispatchEvent(new Event('input',{bubbles:true}));});
 document.querySelector('#photo-files').addEventListener('change',async ev=>{const files=Array.from(ev.target.files);ev.target.value='';await addPhotos(files);});
 document.querySelector('#restore-file').addEventListener('change',async ev=>{const file=ev.target.files[0];ev.target.value='';busy=true;try{await importAlbum(file);}finally{busy=false;}});
 document.addEventListener('dragover',ev=>{const z=ev.target.closest('#drop-zone');if(z){ev.preventDefault();z.classList.add('dragging');}});
@@ -116,7 +118,7 @@ document.addEventListener('dragleave',ev=>{const z=ev.target.closest('#drop-zone
 document.addEventListener('drop',async ev=>{const z=ev.target.closest('#drop-zone');if(z){ev.preventDefault();z.classList.remove('dragging');if(busy)return;uploadTarget=null;await addPhotos(Array.from(ev.dataTransfer.files));}});
 document.querySelector('.brand').addEventListener('click',ev=>{ev.preventDefault();if(busy)return;flushSave();view='home';render();focusMain();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&meaningful(album))flushSave();});
-window.addEventListener('beforeunload',ev=>{if(busy||lastSaveError){ev.preventDefault();ev.returnValue='';}});
+window.addEventListener('beforeunload',ev=>{if(busy||lastSaveError||pendingSave){flushSave();ev.preventDefault();ev.returnValue='';}});
 main.innerHTML='<div class="loading"><h1>올해의 나</h1><p>기억을 담을 자리를 준비하고 있어요.</p></div>';
 try{const saved=await readAlbum();if(saved){album=normalizeAlbum(saved);hasSaved=true;}}catch{lastSaveError=true;toast('저장된 앨범을 불러오지 못했어요. 작업 파일이 있다면 불러와 주세요.');}
 render();

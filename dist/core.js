@@ -36,4 +36,8 @@ export function wrapText(ctx,text,maxWidth){
  for(const paragraph of String(text).split('\n')){let line='';for(const c of Array.from(paragraph)){if(line&&ctx.measureText(line+c).width>maxWidth){lines.push(line);line=c;}else line+=c;}lines.push(line);}
  return lines;
 }
+export function fitParagraph(text,width,height,measure,preferred=23,minimum=18){
+ for(const ratio of [1.45,1.25])for(let size=preferred;size>=minimum;size--){const lines=wrapText({measureText:t=>({width:measure(t,size)})},text,width),lineHeight=Math.ceil(size*ratio);if((lines.length-1)*lineHeight+size<=height)return {lines,size,lineHeight};}
+ return null;
+}
 export function photoQuality(m){if(!m.photo)return null;const w=m.rotation%180?m.photo.height:m.photo.width,h=m.rotation%180?m.photo.width:m.photo.height;const scale=(m.fit==='cover'?Math.max:Math.min)(2133/w,1042/h);return scale>1.25?'인쇄하면 사진이 흐릿할 수 있어요. 더 큰 원본 사진을 권해요.':null;}
