@@ -1,4 +1,4 @@
-import {wrapText,fitParagraph} from './core.js';
+import {wrapText,fitParagraph,memoryEmotions} from './core.js';
 const ink='#244f42',muted='#69776d',paper='#fffef9',peach='#edc0a3';
 const images=new Map();
 export async function loadImage(src){if(images.has(src))return images.get(src);const promise=new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(new Error('사진을 열 수 없어요. 다른 사진으로 바꿔 주세요.'));i.src=src;});images.set(src,promise);try{return await promise;}catch(e){images.delete(src);throw e;}}
@@ -32,8 +32,9 @@ export async function renderPage(album,index,pixels=1240){
  }else{
   const m=album.memories[index-1];text(c,`MEMORY ${String(index).padStart(2,'0')}  /  ${m.question}`,70,55,17,muted,500);flower(c,907,76,21);
   paragraph(c,m.title||'이 순간에 이름을 붙여 주세요',70,106,860,35,46,2,ink);
+  if(m.date)text(c,m.date.replaceAll('-','.'),70,189,16,muted);
   await photo(c,m,70,214,860,420);
-  c.fillStyle='#e5ecdf';const pillW=92;c.beginPath();c.roundRect(70,663,pillW,36,18);c.fill();text(c,m.emotion,88,669,17,ink,500);
+  const feelings=memoryEmotions(m);if(feelings.length){const value=feelings.join(' · '),layout=fitParagraph(value,824,52,(s,n)=>{font(c,n);return c.measureText(s).width;},17,12);if(!layout)throw new Error('감정을 표시하지 못했어요. 선택한 감정을 확인해 주세요.');c.fillStyle='#e5ecdf';c.beginPath();c.roundRect(70,651,860,66,12);c.fill();font(c,layout.size);c.fillStyle=ink;layout.lines.forEach((line,i)=>c.fillText(line,88,658+i*layout.lineHeight));}
   fitted(c,m.body||'이 사진 속에는 어떤 이야기가 있나요?\n나만의 기억을 천천히 꺼내 보세요.',70,731,860,185,23);
   c.fillStyle='#d9dfd5';c.fillRect(70,929,860,1);text(c,`${album.year} · ${album.name||'나'}의 여섯 장의 기억`,70,948,14,muted);text(c,String(index+1).padStart(2,'0'),905,947,15,muted);
  }
