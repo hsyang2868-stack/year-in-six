@@ -1,6 +1,6 @@
 from pathlib import Path
 
-target=Path(__file__).resolve().parents[1]/'dist'/'assets'
+target=Path(__file__).resolve().parents[1]/'public'/'assets'
 sky='<rect width="1000" height="1000" fill="#c8dedc"/><circle cx="790" cy="180" r="83" fill="#f6d99c"/><path d="M0 520 Q220 300 450 500 T1000 420 V1000 H0Z" fill="#93ad87"/>'
 trees='<g fill="#476e53"><circle cx="100" cy="510" r="78"/><circle cx="180" cy="475" r="90"/><circle cx="880" cy="500" r="100"/></g><g stroke="#755e47" stroke-width="18"><path d="M100 550v150m80-190v160m700-130v140"/></g>'
 scenes=[

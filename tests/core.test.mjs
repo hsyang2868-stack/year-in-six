@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createAlbum,normalizeAlbum,issues,swapMemory,trimTo,count,wrapText,fitParagraph,photoQuality,EMOTIONS,WRITING_PROMPTS,dragPosition,appendPrompt,validDate} from '../dist/core.js';
-import {readPhotoDate} from '../dist/metadata.js';
-import {makePDF} from '../dist/pdf.js';
+import {createAlbum,normalizeAlbum,issues,swapMemory,trimTo,count,wrapText,fitParagraph,photoQuality,EMOTIONS,WRITING_PROMPTS,dragPosition,appendPrompt,validDate} from '../public/core.js';
+import {readPhotoDate} from '../public/metadata.js';
+import {makePDF} from '../public/pdf.js';
 
 test('blank album reports every missing photo and story at the correct page',()=>{const a=createAlbum(),missing=issues(a);assert.equal(a.memories.length,6);assert.equal(missing.filter(x=>x.label.includes('사진')).length,6);assert.equal(new Set(missing.map(x=>x.page)).size,8);});
 test('work file round trip preserves all six photos and crop settings',()=>{const a=createAlbum();a.name='다온';a.memories[0].photo={data:'data:image/jpeg;base64,/9j/2Q==',width:800,height:1200,name:'photo.jpg'};a.memories[0].rotation=90;a.memories[0].fit='cover';a.memories[0].positionX=70;assert.deepEqual(normalizeAlbum(JSON.parse(JSON.stringify(a))),a);});

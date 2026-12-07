@@ -1,0 +1,31 @@
+import {escapeHTML as e} from './core.js';
+export async function api(path,options={}){
+ let response;try{response=await fetch('/api/'+path,{credentials:'same-origin',...options,headers:{'X-Album-Request':'1',...(typeof options.body==='string'?{'Content-Type':'application/json'}:{}),...options.headers}});}catch{throw Object.assign(Error('인터넷 연결을 확인한 뒤 다시 시도해 주세요. 이 기기의 작업은 그대로 남아 있어요.'),{network:true});}
+ let data;try{data=await response.json();}catch{throw Error('제출함에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');}
+ if(!response.ok)throw Object.assign(Error(data.error||'요청을 마치지 못했어요.'),{status:response.status});return data;
+}
+let student=null,submittedAt=null,callbacks,working=false;
+export const currentStudent=()=>student;
+const root=document.createElement('section');root.className='classroom-bar';root.setAttribute('aria-label','학급 제출 연결');
+function draw(){
+ root.innerHTML=student?`<div><strong>${student.year}학년도 · ${student.grade}학년 ${student.room}반 · ${student.number}번 ${e(student.name)}</strong><p>${submittedAt?'마지막 제출: '+new Date(submittedAt*1000).toLocaleString('ko-KR'):'완성한 뒤 선생님께 제출해 주세요.'} 수정한 내용은 다시 제출해야 선생님께 보여요.</p></div><div class="classroom-actions"><button class="button secondary" data-classroom="bind">내 정보로 앨범 시작</button><button class="button quiet" data-classroom="logout">학생 접속 끝내기</button></div>`:`<div><strong>우리 반 앨범 제출하기</strong><p>선생님이 준 개인 코드로 접속해요. 학생 회원가입은 필요 없어요.</p></div><form id="student-code-form"><label class="sr-only" for="student-code">학생 개인 코드</label><input id="student-code" name="code" placeholder="ABCD-EFGH-JKLM-NPQR" autocomplete="off" autocapitalize="characters" maxlength="40" required><button class="button primary" type="submit">개인 코드로 접속</button><span id="student-login-message" role="status"></span></form>`;
+}
+export async function mountClassroom(options){callbacks=options;document.querySelector('.site-header').after(root);draw();root.addEventListener('submit',async ev=>{if(ev.target.id!=='student-code-form')return;ev.preventDefault();if(working)return;working=true;const button=ev.target.querySelector('button'),message=root.querySelector('#student-login-message');button.disabled=true;message.textContent='접속 중…';try{const data=await api('student/login',{method:'POST',body:JSON.stringify({code:new FormData(ev.target).get('code')})});student=data.student;submittedAt=null;callbacks.onStudent(student);draw();await callbacks.onBind(student);}catch(error){message.textContent=error.message;button.disabled=false;}finally{working=false;}});
+ root.addEventListener('click',async ev=>{const action=ev.target.closest('[data-classroom]')?.dataset.classroom;if(!action||working)return;if(action==='bind'){await callbacks.onBind(student);return;}if(action==='logout'){if(!await callbacks.confirmLogout())return;working=true;try{await api('student/logout',{method:'POST',body:'{}'});student=null;submittedAt=null;await callbacks.onLogout();draw();}catch(error){callbacks.toast(error.message);}finally{working=false;}}});
+ try{const data=await api('student/me');student=data.student;submittedAt=data.submittedAt;callbacks.onStudent(student);draw();}catch(error){if(error.status!==401)root.querySelector('p').textContent='제출함에 연결되지 않았어요. 앨범 편집과 작업 파일 저장은 계속 사용할 수 있어요.';}
+}
+export function setSubmitted(time){submittedAt=time;draw();}
+export async function sendSubmission(album,pdf,onProgress){
+ const manifest=structuredClone(album);for(const m of manifest.memories)delete m.photo.data;
+ const {id}=await api('student/submissions',{method:'POST',body:JSON.stringify(manifest)});
+ try{
+  for(let i=0;i<6;i++){
+   onProgress(`사진 ${i+1} / 6장 보내는 중…`);let blob;
+   const p=album.memories[i].photo;
+   if(p.data.startsWith('data:image/jpeg;'))blob=await (await fetch(p.data)).blob();
+   else{const img=new Image();img.src=p.data;await img.decode();const c=document.createElement('canvas');c.width=p.width;c.height=p.height;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0);blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.94));}
+   await api(`student/submissions/${id}/files/photo-${i}`,{method:'PUT',body:blob});
+  }
+  onProgress('완성 PDF 보내는 중…');await api(`student/submissions/${id}/files/pdf`,{method:'PUT',body:pdf});onProgress('제출 확인 중…');let result;try{result=await api(`student/submissions/${id}/complete`,{method:'POST',body:'{}'});}catch(error){if(!error.network)throw error;onProgress('제출 결과를 다시 확인하고 있어요…');result=await api(`student/submissions/${id}/complete`,{method:'POST',body:'{}'});}setSubmitted(result.submittedAt);return result;
+ }catch(error){await api(`student/submissions/${id}`,{method:'DELETE',body:'{}'}).catch(()=>{});throw error;}
+}

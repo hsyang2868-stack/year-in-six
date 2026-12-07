@@ -51,7 +51,7 @@ export function normalizeAlbum(raw){
    if(!QUESTIONS.includes(m.question)||!Array.isArray(emotions)||emotions.length>EMOTIONS.length||emotions.some(v=>!EMOTIONS.includes(v)))throw new Error('질문이나 감정 정보가 올바르지 않아요.');
    if(m.date!==undefined&&m.date!==''&&!validDate(m.date))throw new Error('기억의 날짜가 올바르지 않아요.');
    return {...a.memories[i],question:m.question,title:str(m.title,25),body:str(m.body,200),emotions:[...new Set(emotions)],date:m.date||'',rotation:m.rotation,fit:m.fit,positionX:m.positionX,positionY:m.positionY,photo:p?{data:p.data,width:p.width,height:p.height,name:typeof p.name==='string'?p.name.slice(0,100):'사진',...(validDate(p.takenAt)?{takenAt:p.takenAt}:{})}:null};
- });a.updatedAt=typeof raw.updatedAt==='string'?raw.updatedAt:null;return a;
+ });a.updatedAt=typeof raw.updatedAt==='string'?raw.updatedAt:null;if(typeof raw.studentId==='string'&&/^[a-f0-9-]{36}$/.test(raw.studentId))a.studentId=raw.studentId;return a;
 }
 export function swapMemory(a,from,to){if(from===to||from<0||to<0||from>5||to>5)return;[a.memories[from],a.memories[to]]=[a.memories[to],a.memories[from]];if(a.coverIndex===from)a.coverIndex=to;else if(a.coverIndex===to)a.coverIndex=from;}
 export function wrapText(ctx,text,maxWidth){

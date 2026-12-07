@@ -1,4 +1,4 @@
-name: Verify and deploy album
+name: Verify album and classroom server
 on:
   push:
     branches: [main]
@@ -6,31 +6,20 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: pages
+  group: verify
   cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Check JavaScript
         run: |
-          for file in dist/*.js; do node --check "$file"; done
+          for file in public/*.js lib/*.mjs; do node --check "$file"; done
           node --test tests/*.test.mjs
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
-  deploy:
-    needs: verify
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - run: npm run build

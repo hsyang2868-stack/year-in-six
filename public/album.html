@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#244f42"><meta name="description" content="사진 여섯 장과 나의 이야기로 만드는 한 해 회고 앨범. 사진은 내 기기에 보관하고, 8쪽 PDF로 간직해요.">
+  <meta name="theme-color" content="#244f42"><meta name="description" content="사진 여섯 장과 나의 이야기로 만드는 한 해 회고 앨범. 사진과 글로 8쪽 PDF를 만들고 선생님께 완성본을 제출해요.">
   <title>올해의 나 · 여섯 장의 기억</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -10,9 +10,9 @@
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
-  <header class="site-header"><a class="brand" href="#" aria-label="올해의 나, 처음으로"><span class="brand-icon">✳</span><span>올해의 나<small>여섯 장의 기억</small></span></a><span class="header-note">나의 사진, 나의 이야기</span><div id="header-actions"></div></header>
+  <header class="site-header"><a class="brand" href="#" aria-label="올해의 나, 처음으로"><span class="brand-icon">✳</span><span>올해의 나<small>여섯 장의 기억</small></span></a><span class="header-note">나의 사진, 나의 이야기</span><a class="button quiet teacher-link" href="/teacher">교사 자료함</a><div id="header-actions"></div></header>
   <main id="main" tabindex="-1"></main>
-  <footer><span>올해의 나 · 여섯 장의 기억</span><span>사진과 이야기는 내 브라우저 안에만 저장돼요.</span></footer>
+  <footer><span>올해의 나 · 여섯 장의 기억</span><span>작업은 내 기기에 저장돼요. 제출하면 완성본이 교사 자료함에 보관돼요.</span></footer>
   <div id="toast" role="status" aria-live="polite"></div>
   <dialog id="confirm-dialog"><form method="dialog"><h2 id="confirm-title">새로 시작할까요?</h2><p id="confirm-description">현재 내용을 바꾸기 전에 작업 파일로 저장해 두세요.</p><div class="dialog-actions"><button value="cancel" class="button secondary">취소</button><button value="ok" class="button primary">계속하기</button></div></form></dialog>
   <input type="file" id="restore-file" accept=".yearbook,application/json" hidden>
