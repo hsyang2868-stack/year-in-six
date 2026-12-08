@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync,readdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {handleClassroom,hash,submissionManifest} from '../lib/classroom.mjs';
+import {handleClassroom,hash,submissionManifest,randomCode} from '../lib/classroom.mjs';
 import {csv} from '../lib/exports.mjs';
 import {createAlbum} from '../public/core.js';
 import {makePDF} from '../public/pdf.js';
@@ -20,6 +20,32 @@ async function login(t,code){const r=await t.request('student/login',{method:'PO
 function album(){const a=createAlbum();a.name='학생';a.growth='친구를 배려하는 법을 배웠어요.';a.letter='새로운 일에 도전해 보자.';for(const [i,m]of a.memories.entries()){m.title='기억 '+(i+1);m.body='즐겁고 긴장되었던 하루\n다시 해 보고 싶어요.';m.emotions=['기쁨','긴장'];m.photo={width:1200,height:800,name:'사진.jpg'};}return a;}
 const jpeg=new Uint8Array([255,216,255,217]),pdf=makePDF(Array.from({length:8},()=>jpeg));
 async function submit(t,cookie,a=album()){a.studentId=(await(await t.request('student/me',{cookie,user:null})).json()).student.id;const r=await t.request('student/submissions',{method:'POST',body:a,cookie,user:null});assert.equal(r.status,201);const {id}=await r.json();for(let i=0;i<6;i++)assert.equal((await t.request(`student/submissions/${id}/files/photo-${i}`,{method:'PUT',body:jpeg,raw:true,cookie,user:null})).status,200);assert.equal((await t.request(`student/submissions/${id}/files/pdf`,{method:'PUT',body:pdf,raw:true,cookie,user:null})).status,200);const done=await t.request(`student/submissions/${id}/complete`,{method:'POST',body:{},cookie,user:null});assert.equal(done.status,200);return id;}
+test('new codes have four unambiguous letters and digits',()=>{for(let i=0;i<1000;i++){const code=randomCode();assert.match(code,/^[A-HJ-NP-Z2-9]{4}$/);assert.match(code,/[A-Z]/);assert.match(code,/[2-9]/);}});
+
+test('code issuance retries persisted, batch and concurrent collisions',async ctx=>{
+ const t=setup(),c=await createClass(t,1),original=t.env.DB.batch;
+ let collision=true;
+ t.env.DB.batch=async statements=>{if(collision){collision=false;throw Error('D1_ERROR: UNIQUE constraint failed: students.code_hash');}return original(statements);};
+ const sequences=['ABC2','ABC2','DEF3','ABC2','DEF3','ABC2','DEF3','GHJ4'];let at=0;
+ const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',getRandomValues=crypto.getRandomValues.bind(crypto);
+ ctx.mock.method(crypto,'getRandomValues',values=>{if(values.length!==4)return getRandomValues(values);const code=sequences[at++]||'KLM5';values.set([...code].map(c=>alphabet.indexOf(c)));return values;});
+ const response=await t.request(`teacher/classes/${c.id}/students`,{method:'POST',body:{students:[{number:2,name:'학생2'},{number:3,name:'학생3'}]}});
+ assert.equal(response.status,201);const {students}=await response.json();assert.deepEqual(students.map(s=>s.code),['ABC2','DEF3']);
+ const next=await t.request(`teacher/students/${c.students[0].id}/code`,{method:'POST',body:{}});assert.equal(next.status,200);assert.equal((await next.json()).student.code,'GHJ4');
+ await login(t,'abc2');assert.equal(t.sqlite.prepare('SELECT count(*) n FROM students').get().n,3);t.sqlite.close();
+});
+
+test('legacy distributed codes still work until reissued as four characters',async()=>{
+ const t=setup(),c=await createClass(t,1),s=c.students[0],legacy='ABCD2345EFGH6789';
+ t.sqlite.prepare('UPDATE students SET code_hash=? WHERE id=?').run(await hash(legacy),s.id);
+ const cookie=await login(t,'abcd-2345-efgh-6789');
+ const response=await t.request(`teacher/students/${s.id}/code`,{method:'POST',body:{}});const next=(await response.json()).student.code;assert.equal(next.length,4);
+ assert.equal((await t.request('student/me',{cookie,user:null})).status,401);
+ assert.equal((await t.request('student/login',{method:'POST',body:{code:legacy},user:null})).status,401);await login(t,next.toLowerCase());
+ for(const code of ['ABC','ABCDE','A1O0'])assert.equal((await t.request('student/login',{method:'POST',body:{code},user:null})).status,401);
+ t.sqlite.close();
+});
+
 test('teacher identity and class ownership are enforced for every private route',async()=>{const t=setup(),{id}=await createClass(t);assert.equal((await t.request('teacher/classes',{user:null})).status,401);assert.equal((await t.request('teacher/classes',{user:{userId:'student',email:'student@school.test'}})).status,403);assert.equal((await t.request(`teacher/classes/${id}`,{user:other})).status,404);assert.equal((await t.request(`teacher/classes/${id}/photos.zip`,{user:other})).status,404);assert.equal((await t.request('teacher/classes',{method:'POST',body:{},origin:'https://attacker.test'})).status,403);assert.equal((await t.request('teacher/classes',{method:'POST',body:{},csrf:false})).status,403);t.sqlite.close();});
 test('individual codes are hashed, cannot identify another student and can be revoked',async()=>{const t=setup(),c=await createClass(t),cookie=await login(t,c.students[0].code);const first=c.students[0];assert.equal(t.sqlite.prepare('SELECT code_hash FROM students WHERE id=?').get(first.id).code_hash,await hash(first.code.replaceAll('-','')));assert.equal((await t.request('student/login',{method:'POST',body:{code:'1 학생1'},user:null})).status,401);assert.equal((await t.request('teacher/classes',{user:null,cookie})).status,401);assert.equal((await t.request('student/me',{cookie,user:null})).status,200);const reissue=await t.request(`teacher/students/${first.id}/code`,{method:'POST',body:{}});assert.equal(reissue.status,200);assert.equal((await t.request('student/me',{cookie,user:null})).status,401);assert.equal((await t.request('student/login',{method:'POST',body:{code:first.code},user:null})).status,401);await login(t,(await reissue.json()).student.code);t.sqlite.close();});
 test('draft uploads stay hidden, cannot be overwritten by another student, and incomplete uploads cannot publish',async()=>{const t=setup(),c=await createClass(t),one=await login(t,c.students[0].code),two=await login(t,c.students[1].code);const work=album();work.studentId=c.students[0].id;const created=await t.request('student/submissions',{method:'POST',body:work,cookie:one,user:null}),{id}=await created.json();assert.equal((await t.request(`student/submissions/${id}/files/photo-0`,{method:'PUT',body:jpeg,raw:true,cookie:two,user:null})).status,409);assert.equal((await t.request(`student/submissions/${id}/complete`,{method:'POST',body:{},cookie:one,user:null})).status,409);assert.equal((await t.request(`teacher/classes/${c.id}`)).status,200);const overview=await(await t.request(`teacher/classes/${c.id}`)).json();assert.equal(overview.submissions.length,0);assert.equal((await t.request(`teacher/submissions/${id}/files/photo-0`)).status,404);assert.equal((await t.request(`student/submissions/${id}/files/photo-0`,{method:'PUT',body:new TextEncoder().encode('<svg/>'),raw:true,cookie:one,user:null})).status,400);t.sqlite.close();});
