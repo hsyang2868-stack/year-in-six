@@ -53,3 +53,9 @@ yarn-error.log*
 .DS_Store
 
 dist/
+
+# Local video rendering dependencies and intermediate frames
+/video/.deps/
+/video/build/
+!/video/output/
+/video/__pycache__/

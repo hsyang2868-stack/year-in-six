@@ -1,0 +1,18 @@
+[
+  {
+    "file": "process.mp4",
+    "duration": 150,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "scenes": 11
+  },
+  {
+    "file": "trailer.mp4",
+    "duration": 45,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "scenes": 6
+  }
+]

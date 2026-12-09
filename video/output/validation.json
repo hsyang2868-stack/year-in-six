@@ -1,0 +1,22 @@
+[
+  {
+    "file": "process.mp4",
+    "duration_seconds": 150.0,
+    "resolution": "1920x1080",
+    "fps": 24,
+    "audio": "AAC",
+    "full_decode": "passed",
+    "sampled_scenes": 11,
+    "size_bytes": 2701987
+  },
+  {
+    "file": "trailer.mp4",
+    "duration_seconds": 45.0,
+    "resolution": "1920x1080",
+    "fps": 24,
+    "audio": "AAC",
+    "full_decode": "passed",
+    "sampled_scenes": 6,
+    "size_bytes": 792881
+  }
+]
