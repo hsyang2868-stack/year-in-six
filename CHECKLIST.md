@@ -21,6 +21,8 @@
 
 ## 4일차 영상 제출 자료
 
+사용자 요청으로 Remotion 버전을 추가 제작했습니다. 현재 제출 후보는 `video/output/remotion/process-remotion.mp4`(2분 30초)와 `video/output/remotion/trailer-remotion.mp4`(45초)입니다. React 영상 코드는 `video/remotion/index.tsx`, 렌더 진입점은 `video/render-remotion.mjs`입니다. 트레일러 첫 장면에 대상과 이점을 표시합니다. 아래의 기존 영상은 보존합니다.
+
 - 과정 영상: `video/output/process.mp4` (2분 30초), 실제 요청문과 전후 비교 3건·이유 포함.
 - 트레일러: `video/output/trailer.mp4` (45초).
 - 제작 코드·의존성·재현 방법: `video/render.py`, `video/requirements.txt`, `video/README.md`.

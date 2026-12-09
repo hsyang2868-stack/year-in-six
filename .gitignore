@@ -59,3 +59,6 @@ dist/
 /video/build/
 !/video/output/
 /video/__pycache__/
+/video/.tools/
+/video/public/
+/video/remotion-bundle/

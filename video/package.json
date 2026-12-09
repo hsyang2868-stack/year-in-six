@@ -1,0 +1,19 @@
+{
+  "name": "year-in-six-remotion-videos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:assets": "python prepare_remotion.py",
+    "studio": "remotion studio remotion/index.tsx",
+    "render": "node render-remotion.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "remotion": "4.0.549",
+    "year-in-six": "file:.."
+  }
+}

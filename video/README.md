@@ -1,5 +1,32 @@
 # 과제 영상 · 2026-12-09
 
+## Remotion 버전 · 현재 제출 후보
+
+사용자의 추가 요청에 따라 기존 대본·캡처를 Remotion 4.0.549의 React 영상 코드로 구성했습니다. 기존 Python/FFmpeg 영상은 그대로 보존합니다.
+
+- 과정 영상: `output/remotion/process-remotion.mp4` · 150초, 11장면.
+- 트레일러: `output/remotion/trailer-remotion.mp4` · 45초, 6장면. 첫 7초에 초등 고학년이라는 대상과 사진·회고를 8쪽 PDF로 남기는 장점을 표시합니다.
+- 핵심 코드: `remotion/index.tsx`의 Composition·Sequence·spring·Img·Audio. 배치·자막·애니메이션을 React로 작성하며 기존 완성 MP4나 슬라이드 이미지를 통째로 재인코딩하는 방식이 아닙니다.
+- `prepare_remotion.py`: 기존 대본을 읽고 실제 캡처에서 필요한 영역만 자른 자산, 자체 호스팅 글꼴, 합성 음악을 준비합니다. `remotion/scenes.json`에는 장면별 시간·대본·캡처 출처가 기록됩니다.
+- `render-remotion.mjs`: Remotion bundler/renderer로 미리보기 PNG와 H.264/AAC MP4를 생성합니다.
+- `verify_remotion.py`: 새 영상의 전체 디코딩·규격·모든 장면 프레임을 확인하고, 기존 MP4가 최초 커밋 내용과 바이트 단위로 같은지 검사합니다.
+
+저장소 루트에서 재현:
+
+```powershell
+python -m pip install --target video/.deps -r video/requirements.txt
+npm --prefix video ci
+python video/prepare_remotion.py
+node video/render-remotion.mjs
+python video/verify_remotion.py
+```
+
+Remotion Studio에서 편집하려면 `video` 폴더에서 `npm run studio`를 실행합니다. 미리보기만 출력하려면 `node video/render-remotion.mjs --preview`, 이미 검토한 장면의 MP4만 만들려면 `node video/render-remotion.mjs --render-only`를 사용합니다. `process` 또는 `trailer`를 인자로 덧붙이면 한 편만 만듭니다. 새 환경에서는 공식 Chrome Headless Shell이 처음에 다운로드됩니다.
+
+현재 컴퓨터에는 npm 실행 명령이 없어 공식 npm 패키지를 `video/.tools/npm`에만 준비했습니다. 이 환경에서는 `npm` 대신 `node video/.tools/npm/package/bin/npm-cli.js`로 실행할 수 있습니다. `.tools`·`node_modules`·생성 자산·번들은 Git에서 제외하며, `package-lock.json`과 준비 코드로 재현합니다.
+
+## 기존 Python/FFmpeg 버전 · 보존
+
 Codex가 작성한 Python 코드로 실제 프로젝트 캡처를 편집하고 FFmpeg로 MP4를 렌더링합니다. 한글 자막, 장면 전환, 미세한 확대 효과, 코드로 합성한 작은 배경음을 사용합니다. 음성 해설은 없습니다.
 
 | 파일 | 길이 | 구성 |

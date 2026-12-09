@@ -1,0 +1,30 @@
+[
+  {
+    "file": "process-remotion.mp4",
+    "duration_seconds": 150.02,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "audio": "AAC",
+    "full_decode": "passed",
+    "sampled_scenes": 11,
+    "size_bytes": 10554703,
+    "original_mp4_unchanged": true,
+    "original_sha256": "87fe1b2acbdd9b6011262c436bc03f4ea3df64898c975f1e018bfca78bd90c79",
+    "remotion_sha256": "4a250bed377689f3bf251024b314c46e27b195a633db6c23e8249a3c3fe1645c"
+  },
+  {
+    "file": "trailer-remotion.mp4",
+    "duration_seconds": 45.01,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "audio": "AAC",
+    "full_decode": "passed",
+    "sampled_scenes": 6,
+    "size_bytes": 3692571,
+    "original_mp4_unchanged": true,
+    "original_sha256": "259a96f3a96abc78c1c7912ad4074af509aee8d95128ad916094a2061e6740cc",
+    "remotion_sha256": "67f51d9d836e59fd04fe492309de2019e44f27060b80829af7aa46360f9c7578"
+  }
+]
