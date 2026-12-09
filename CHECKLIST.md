@@ -24,7 +24,7 @@
 
 12/8에는 첫 화면·기억 카드·진행 안내를 추가로 개선했습니다. 실제 구현과 데스크톱·390px 화면 검수 범위는 WORKLOG.md에 기록했습니다.
 
-12/9에는 사용자가 지정한 awesome-design-md의 Airbnb·Pinterest·Basecamp 분석을 프로젝트에 보관하고, 채택·변경한 원칙을 `DESIGN.md`로 작성했습니다. 실제 전후 화면은 `screenshots/2026-12-09-design-*.jpg`에 보관합니다. 이 변경은 현재 로컬 버전이며 공개 사이트·GitHub에는 아직 반영하지 않았습니다.
+12/9에는 사용자가 지정한 awesome-design-md의 Airbnb·Pinterest·Basecamp 분석을 프로젝트에 보관하고, 채택·변경한 원칙을 `DESIGN.md`로 작성했습니다. 실제 전후 화면은 `screenshots/2026-12-09-design-*.jpg`에 보관합니다. 이후 사용자 요청에 따라 GitHub 업로드와 기존 공개 사이트 버전 6 배포까지 완료했습니다.
 
 ## 4일차 영상 제출 자료
 
