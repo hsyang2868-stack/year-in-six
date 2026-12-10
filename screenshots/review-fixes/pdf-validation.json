@@ -1,0 +1,24 @@
+[
+  {
+    "file": "normal.pdf",
+    "pages": 8,
+    "page_mm": [
+      210,
+      210
+    ],
+    "rendered_pages": 8,
+    "generated_in": "actual Chrome canvas/PDF export; copied through temporary loopback QA receiver",
+    "stress_text": false
+  },
+  {
+    "file": "stress.pdf",
+    "pages": 8,
+    "page_mm": [
+      210,
+      210
+    ],
+    "rendered_pages": 8,
+    "generated_in": "actual Chrome canvas/PDF export; copied through temporary loopback QA receiver",
+    "stress_text": true
+  }
+]

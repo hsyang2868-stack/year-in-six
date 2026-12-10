@@ -3,7 +3,7 @@ const ink='#244f42',muted='#69776d',paper='#fffef9',peach='#edc0a3';
 const images=new Map();
 export async function loadImage(src){if(images.has(src))return images.get(src);const promise=new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(new Error('사진을 열 수 없어요. 다른 사진으로 바꿔 주세요.'));i.src=src;});images.set(src,promise);try{return await promise;}catch(e){images.delete(src);throw e;}}
 export function clearImages(){images.clear();}
-export async function ensureFont(){await document.fonts.load('400 24px "Album Sans"');await document.fonts.load('700 32px "Album Sans"');if(!document.fonts.check('400 24px "Album Sans"'))throw new Error('한글 글꼴을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.');}
+export async function ensureFont(sample='한글 Album 2026'){await document.fonts.load('400 24px "Album Sans"',sample);await document.fonts.load('700 32px "Album Sans"',sample);if(!document.fonts.check('400 24px "Album Sans"',sample))throw new Error('한글 글꼴을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.');}
 function font(c,size,weight=400){c.font=`${weight} ${size}px "Album Sans",sans-serif`;}
 function text(c,value,x,y,size=24,color=ink,weight=400){font(c,size,weight);c.fillStyle=color;c.fillText(value,x,y);}
 function paragraph(c,value,x,y,width,size=23,lineHeight=38,maxLines=12,color=ink){font(c,size);c.fillStyle=color;const lines=wrapText(c,value,width);if(lines.length>maxLines)throw new Error('글이 페이지를 넘어요. 줄바꿈을 줄이거나 조금 짧게 적어 주세요.');lines.forEach((line,i)=>c.fillText(line,x,y+i*lineHeight));return lines.length;}
@@ -19,7 +19,7 @@ async function photo(c,m,x,y,w,h){
  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.translate(x+(w-dw)*px+dw/2,y+(h-dh)*py+dh/2);c.rotate(rot);c.drawImage(img,-img.naturalWidth*scale/2,-img.naturalHeight*scale/2,img.naturalWidth*scale,img.naturalHeight*scale);c.restore();
 }
 export async function renderPage(album,index,pixels=1240){
- await ensureFont();const canvas=document.createElement('canvas');canvas.width=canvas.height=pixels;const c=canvas.getContext('2d',{alpha:false});c.scale(pixels/1000,pixels/1000);c.textBaseline='top';c.fillStyle=paper;c.fillRect(0,0,1000,1000);
+ await ensureFont([album.title,album.name,album.growth,album.letter,...album.memories.flatMap(m=>[m.question,m.title,m.body,...memoryEmotions(m)])].join(' '));const canvas=document.createElement('canvas');canvas.width=canvas.height=pixels;const c=canvas.getContext('2d',{alpha:false});c.scale(pixels/1000,pixels/1000);c.textBaseline='top';c.fillStyle=paper;c.fillRect(0,0,1000,1000);
  if(index===0){
   c.fillStyle=ink;c.fillRect(0,0,1000,1000);text(c,`${album.year} · MY YEAR IN SIX MEMORIES`,70,66,18,'#d8e2d8',500);flower(c,900,80,27);
   c.save();c.translate(500,390);c.rotate(-.035);c.fillStyle=paper;c.fillRect(-340,-240,680,540);await photo(c,album.frontCover,-318,-218,636,452);text(c,'여섯 장의 사진, 하나뿐인 나의 이야기',-289,258,18,ink);c.restore();

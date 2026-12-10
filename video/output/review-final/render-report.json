@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "process",
+    "id": "ProcessFinal",
+    "duration": 168,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "narration": "Microsoft Heami, Korean, offline speech synthesis",
+    "previewOnly": false
+  },
+  {
+    "kind": "trailer",
+    "id": "TrailerFinal",
+    "duration": 45,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "narration": "Microsoft Heami, Korean, offline speech synthesis",
+    "previewOnly": false
+  }
+]

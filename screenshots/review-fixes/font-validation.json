@@ -1,0 +1,14 @@
+{
+  "source_bytes": 10414588,
+  "woff2_bytes": 3908092,
+  "reduction_percent": 62.5,
+  "all_original_characters_preserved": 23174,
+  "complete_hangul_syllables": true,
+  "metrics_outlines_layout_and_weight_axes_identical": true,
+  "primary_bytes": 1306792,
+  "primary_reduction_percent": 87.5,
+  "primary_characters": 12940,
+  "all_primary_outlines_identical_at_weights_400_and_700": true,
+  "all_primary_advances_identical": true,
+  "rare_characters_loaded_on_demand": true
+}

@@ -1,0 +1,149 @@
+[
+  {
+    "duration": 7,
+    "title": "초등 고학년의 한 해,\n나만의 앨범으로",
+    "sub": "올해의 나 · 여섯 장의 기억",
+    "image": {
+      "source": "review-fixes/normal-pdf-01.png",
+      "asset": "trailer-01-0.png"
+    },
+    "body": "사진과 나의 글이\n성장의 기록으로\n\n8쪽 PDF 회고 앨범",
+    "narration": [
+      "초등 고학년의 한 해를, 사진과 나의 글로 여덟 쪽 앨범에 담아 보세요."
+    ],
+    "start": 0,
+    "voice": "trailer-01-voice.wav",
+    "subtitles": [
+      {
+        "start": 0.6,
+        "end": 6.0771875,
+        "text": "초등 고학년의 한 해를, 사진과 나의 글로 여덟 쪽 앨범에 담아 보세요."
+      }
+    ]
+  },
+  {
+    "duration": 8,
+    "title": "간직할 기억 여섯 장, 표지 두 장",
+    "sub": "사진 8장 · 기억의 순서는 카드 손잡이를 끌어서",
+    "image": {
+      "source": "review-fixes/photos-1280.jpg",
+      "crop": [
+        30,
+        85,
+        790,
+        720
+      ],
+      "asset": "trailer-02-0.png"
+    },
+    "body": "앞표지 1장\n기억 사진 6장\n뒤표지 1장\n\n사진과 글을 함께\n끌어서 순서 변경",
+    "narration": [
+      "앞뒤 표지와 여섯 기억을 고르고, 카드 손잡이를 끌어 사진과 이야기의 순서를 바꿔요."
+    ],
+    "start": 7,
+    "voice": "trailer-02-voice.wav",
+    "subtitles": [
+      {
+        "start": 0.6,
+        "end": 6.936458333333333,
+        "text": "앞뒤 표지와 여섯 기억을 고르고, 카드 손잡이를 끌어 사진과 이야기의 순서를 바꿔요."
+      }
+    ]
+  },
+  {
+    "duration": 8,
+    "title": "그날의 마음과 나의 이야기를",
+    "sub": "여러 감정을 함께 · 짧아도 나의 말로",
+    "image": {
+      "source": "2026-12-07-emotions-after.jpg",
+      "crop": [
+        390,
+        675,
+        890,
+        1300
+      ],
+      "asset": "trailer-03-0.png"
+    },
+    "body": "기쁨과 긴장도 함께\n\n마음을 고르고\n사진 속 이야기를\n직접 적어 보세요",
+    "narration": [
+      "기쁨과 긴장, 고마움까지 여러 마음을 고르고, 기억하고 싶은 이야기를 내 말로 적어요."
+    ],
+    "start": 15,
+    "voice": "trailer-03-voice.wav",
+    "subtitles": [
+      {
+        "start": 0.6,
+        "end": 7.078458333333333,
+        "text": "기쁨과 긴장, 고마움까지 여러 마음을 고르고, 기억하고 싶은 이야기를 내 말로 적어요."
+      }
+    ]
+  },
+  {
+    "duration": 8,
+    "title": "조금 더 자란 나에게, 편지를",
+    "sub": "키워드와 문장 시작 도움이 첫 문장을 열어 줘요",
+    "image": {
+      "source": "review-fixes/letter-1280.jpg",
+      "crop": [
+        35,
+        0,
+        580,
+        880
+      ],
+      "asset": "trailer-04-0.png"
+    },
+    "body": "올해 새롭게 배운 나\n내년의 나에게 응원\n\n키워드를 골라\n나의 경험으로 이어 쓰기",
+    "narration": [
+      "글이 막힐 땐 키워드로 시작해 보세요. 올해의 성장과 내년의 나에게 전할 말을 남겨요."
+    ],
+    "start": 23,
+    "voice": "trailer-04-voice.wav",
+    "subtitles": [
+      {
+        "start": 0.6,
+        "end": 7.077958333333333,
+        "text": "글이 막힐 땐 키워드로 시작해 보세요. 올해의 성장과 내년의 나에게 전할 말을 남겨요."
+      }
+    ]
+  },
+  {
+    "duration": 7,
+    "title": "완성한 앨범을 오래 간직해요",
+    "sub": "PDF 저장 · 작업 파일로 이어 쓰기 · 선생님께 제출",
+    "image": {
+      "source": "review-fixes/review-1280.jpg",
+      "asset": "trailer-05-0.png"
+    },
+    "body": "8쪽 PDF 내려받기\n작업 파일 저장\n\n개인 코드로 접속하면\n완성본을 선생님께 제출",
+    "narration": [
+      "앨범을 피디에프로 간직하고, 개인 코드로 접속했다면 선생님께 완성본을 제출해요."
+    ],
+    "start": 31,
+    "voice": "trailer-05-voice.wav",
+    "subtitles": [
+      {
+        "start": 0.6,
+        "end": 6.081687499999999,
+        "text": "앨범을 피디에프로 간직하고, 개인 코드로 접속했다면 선생님께 완성본을 제출해요."
+      }
+    ]
+  },
+  {
+    "duration": 7,
+    "title": "올해의 나, 여섯 장의 기억",
+    "sub": "예시 앨범으로 지금 만나 보세요",
+    "body": "사진 8장 · 여섯 개의 기억 · 나의 이야기\n\n초등 고학년을 위한 한 해 회고 앨범\n\nyear-in-six-2026-memories.bronze-basil-7835.chatgpt.site",
+    "size": 37,
+    "narration": [
+      "사진은 기억으로, 기억은 나의 이야기로. 올해의 나, 여섯 장의 기억."
+    ],
+    "start": 38,
+    "voice": "trailer-06-voice.wav",
+    "subtitles": [
+      {
+        "start": 0.6,
+        "end": 6.079958333333333,
+        "text": "사진은 기억으로, 기억은 나의 이야기로. 올해의 나, 여섯 장의 기억."
+      }
+    ]
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "kind": "process",
+    "scene": 1,
+    "raw_seconds": 12.522,
+    "tempo": 1.2204,
+    "voice_seconds": 11.063,
+    "slot_seconds": 12
+  },
+  {
+    "kind": "process",
+    "scene": 2,
+    "raw_seconds": 13.834,
+    "tempo": 1.3483,
+    "voice_seconds": 11.069,
+    "slot_seconds": 12
+  },
+  {
+    "kind": "process",
+    "scene": 3,
+    "raw_seconds": 13.2,
+    "tempo": 1.2865,
+    "voice_seconds": 11.066,
+    "slot_seconds": 12
+  },
+  {
+    "kind": "process",
+    "scene": 4,
+    "raw_seconds": 16.99,
+    "tempo": 1.1914,
+    "voice_seconds": 15.063,
+    "slot_seconds": 16
+  },
+  {
+    "kind": "process",
+    "scene": 5,
+    "raw_seconds": 16.563,
+    "tempo": 1.1615,
+    "voice_seconds": 15.062,
+    "slot_seconds": 16
+  },
+  {
+    "kind": "process",
+    "scene": 6,
+    "raw_seconds": 17.377,
+    "tempo": 1.2186,
+    "voice_seconds": 15.064,
+    "slot_seconds": 16
+  },
+  {
+    "kind": "process",
+    "scene": 7,
+    "raw_seconds": 14.202,
+    "tempo": 1.1584,
+    "voice_seconds": 13.061,
+    "slot_seconds": 14
+  },
+  {
+    "kind": "process",
+    "scene": 8,
+    "raw_seconds": 18.268,
+    "tempo": 1.1235,
+    "voice_seconds": 17.06,
+    "slot_seconds": 18
+  },
+  {
+    "kind": "process",
+    "scene": 9,
+    "raw_seconds": 15.475,
+    "tempo": 1.2622,
+    "voice_seconds": 13.072,
+    "slot_seconds": 14
+  },
+  {
+    "kind": "process",
+    "scene": 10,
+    "raw_seconds": 14.058,
+    "tempo": 1.1466,
+    "voice_seconds": 13.064,
+    "slot_seconds": 14
+  },
+  {
+    "kind": "process",
+    "scene": 11,
+    "raw_seconds": 13.542,
+    "tempo": 1.3199,
+    "voice_seconds": 11.067,
+    "slot_seconds": 12
+  },
+  {
+    "kind": "process",
+    "scene": 12,
+    "raw_seconds": 13.119,
+    "tempo": 1.2787,
+    "voice_seconds": 11.072,
+    "slot_seconds": 12
+  },
+  {
+    "kind": "trailer",
+    "scene": 1,
+    "raw_seconds": 5.551,
+    "tempo": 1.0093,
+    "voice_seconds": 6.077,
+    "slot_seconds": 7
+  },
+  {
+    "kind": "trailer",
+    "scene": 2,
+    "raw_seconds": 6.36,
+    "tempo": 1,
+    "voice_seconds": 6.936,
+    "slot_seconds": 8
+  },
+  {
+    "kind": "trailer",
+    "scene": 3,
+    "raw_seconds": 7.003,
+    "tempo": 1.0773,
+    "voice_seconds": 7.078,
+    "slot_seconds": 8
+  },
+  {
+    "kind": "trailer",
+    "scene": 4,
+    "raw_seconds": 6.861,
+    "tempo": 1.0555,
+    "voice_seconds": 7.078,
+    "slot_seconds": 8
+  },
+  {
+    "kind": "trailer",
+    "scene": 5,
+    "raw_seconds": 6.844,
+    "tempo": 1.2444,
+    "voice_seconds": 6.082,
+    "slot_seconds": 7
+  },
+  {
+    "kind": "trailer",
+    "scene": 6,
+    "raw_seconds": 6.371,
+    "tempo": 1.1584,
+    "voice_seconds": 6.08,
+    "slot_seconds": 7
+  }
+]

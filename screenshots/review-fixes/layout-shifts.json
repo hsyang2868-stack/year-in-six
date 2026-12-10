@@ -1,0 +1,20 @@
+{
+  "cache": "existing browser session; not a throttled Lighthouse run",
+  "measurements": [
+    {
+      "cls": 0,
+      "overflow": false,
+      "width": 1280
+    },
+    {
+      "cls": 0,
+      "overflow": false,
+      "width": 390
+    },
+    {
+      "cls": 0,
+      "overflow": false,
+      "width": 320
+    }
+  ]
+}

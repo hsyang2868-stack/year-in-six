@@ -7,13 +7,13 @@
 
 ## 실행
 
-Node.js 24 이상에서 `npm ci` 후 `npm run dev`를 실행합니다. 기본 주소는 http://127.0.0.1:5173 입니다. 기존 `node server.mjs` 명령도 개발 서버를 시작합니다.
+검증·권장 환경은 Node.js 24이며, package.json의 최소 버전 선언은 22.13.0입니다. Node.js 24에서 `npm ci` 후 `npm run dev`를 실행합니다. 기본 주소는 http://127.0.0.1:5173 입니다. 기존 `node server.mjs` 명령도 개발 서버를 시작합니다.
 
 학급 기능에는 D1·R2 바인딩과 `.dev.vars`의 `TEACHER_EMAILS` 설정이 필요합니다. 로컬 테스트 교사 이메일은 `seedy@sites.test`입니다. `.dev.vars`는 Git에 올리지 않습니다. 데이터베이스 적용 방법은 DEPLOYMENT.md를 참고하세요. 배포에서는 허용한 실제 교사 이메일을 Sites 런타임 비밀 설정에 지정합니다.
 
 ## 사용
 
-사진 고르기 → 기억 쓰기 → 표지와 편지 → 앨범 완성. 처음 화면의 ‘예시 앨범 둘러보기’는 직접 제작한 벡터 그림 8장과 예시 글을 제공합니다. 실제 학생 사진은 포함하지 않았습니다.
+사진 고르기 → 기억 쓰기 → 표지와 편지 → 앨범 완성. 처음 화면의 ‘예시 앨범 보기’는 직접 제작한 벡터 그림 8장과 예시 글을 제공합니다. 실제 학생 사진은 포함하지 않았습니다.
 
 - 사진은 JPG·PNG·WebP, 장당 20MB 이하, 6천만 화소 이하입니다. 최대 변 4000px로 조정해 JPEG로 보관합니다. HEIC는 JPG로 변환한 뒤 사용하세요.
 - IndexedDB 자동 저장은 현재 기기·브라우저·웹 주소에 한정됩니다. 브라우저 데이터 삭제, 비공개 모드, 주소 변경 시 이어 쓰기가 안 될 수 있으므로 ‘작업 저장’으로 `.yearbook` 파일을 보관하세요.
@@ -33,6 +33,8 @@ Node.js 24 이상에서 `npm ci` 후 `npm run dev`를 실행합니다. 기본 �
 작업 이력은 `prompts.md`, `CHECKLIST.md`, `WORKLOG.md`, `screenshots/`에 남깁니다. 날짜를 조작하거나 커밋을 합치지 않습니다. 영상과 추후 제출 일정은 `video/README.md`에 기록합니다.
 
 한글 글꼴: Google Fonts Noto Sans KR, SIL Open Font License. 라이선스 원문은 `public/assets/OFL.txt`에 있습니다. 예시 그림은 이 프로젝트에서 코드로 직접 제작했습니다.
+
+웹 글꼴은 전체 한글·자모·영문·주요 기호를 담은 1.31MB WOFF2를 먼저 받습니다. 나머지 문자는 3.91MB 전체 WOFF2에서 필요할 때 받으며 원본의 23,174자와 100–900 굵기를 유지합니다. 원본 TTF는 보존합니다. 재생성은 `python -m pip install --target tmp/font-tools -r scripts/font-requirements.txt` 후 `python scripts/subset-font.py`로 실행합니다. 원본 대비 문자·메트릭·외곽선·가변 굵기 검증 결과는 `screenshots/review-fixes/font-validation.json`에 있습니다.
 
 ## 학생 제출과 교사 자료함
 

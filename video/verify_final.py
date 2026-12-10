@@ -5,7 +5,7 @@ import re
 import subprocess
 from render import HERE, ROOT, Image, ImageDraw, font, imageio_ffmpeg
 
-OUT=HERE/'output/final'
+OUT=HERE/'output/review-final'
 BUILD=HERE/'build/final'
 ffmpeg=imageio_ffmpeg.get_ffmpeg_exe()
 story=json.loads((HERE/'final/scenes.json').read_text(encoding='utf-8'))
@@ -41,7 +41,7 @@ for kind,expected in [('process',168),('trailer',45)]:
     reports.append({'file':video.name,'seconds':duration,'width':1920,'height':1080,'fps':24,'audio':'AAC Korean synthetic narration + original synthesized music','full_decode':'passed','subtitles':'burned in and external Korean SRT','mean_volume_db':mean,'peak_volume_db':peak,'sampled_scenes':len(scenes),'sha256':hashlib.sha256(video.read_bytes()).hexdigest(),'size_bytes':video.stat().st_size})
 
 preserved=[]
-for relative in ['video/output/process.mp4','video/output/trailer.mp4','video/output/remotion/process-remotion.mp4','video/output/remotion/trailer-remotion.mp4']:
+for relative in ['video/output/process.mp4','video/output/trailer.mp4','video/output/remotion/process-remotion.mp4','video/output/remotion/trailer-remotion.mp4','video/output/final/process-final.mp4','video/output/final/trailer-final.mp4']:
     original=subprocess.run(['git','show',f'HEAD:{relative}'],cwd=ROOT,capture_output=True,check=True).stdout
     current=(ROOT/relative).read_bytes()
     assert original==current,f'Existing draft changed: {relative}'

@@ -5,7 +5,7 @@ import {bundle} from '@remotion/bundler';
 import {ensureBrowser,selectComposition,renderStill,renderMedia} from '@remotion/renderer';
 const here=path.dirname(fileURLToPath(import.meta.url));
 process.chdir(here);
-const output=path.join(here,'output/final');mkdirSync(output,{recursive:true});
+const output=path.join(here,'output/review-final');mkdirSync(output,{recursive:true});
 const args=process.argv.slice(2),scenes=JSON.parse(readFileSync(path.join(here,'final/scenes.json'),'utf8'));
 await ensureBrowser({browser:'chrome-headless-shell',logLevel:'info'});
 const serveUrl=await bundle({entryPoint:path.join(here,'final/index.tsx'),publicDir:path.join(here,'final/public'),outDir:path.join(here,'final-bundle')});

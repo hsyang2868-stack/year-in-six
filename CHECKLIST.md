@@ -31,8 +31,9 @@
 
 ## 5일차 최종 영상 제출 자료
 
-- 최종 과정 영상: `video/output/final/process-final.mp4` (2분 48초).
-- 최종 트레일러: `video/output/final/trailer-final.mp4` (45초).
+- 최신 과정 영상: `video/output/review-final/process-final.mp4` (2분 48초).
+- 최신 트레일러: `video/output/review-final/trailer-final.mp4` (45초).
+- 외부 AI 검토 후 승인한 수정 화면·35개 검사·PDF 재열기·글꼴 경량화를 반영합니다. 이전 `video/output/final/` 영상은 보존합니다.
 - 대본: `video/final/script.md`. 코드: `video/final/index.tsx`, `video/prepare_final.py`, `video/render-final.mjs`.
 - 한국어 합성 내레이션과 화면 자막, 별도 한국어 SRT를 제공합니다. 5일차 학교 사용 피드백, 총 8장 사진과 드래그 정렬, 교사 코드 재조회 및 최신 검증 기록을 반영합니다.
 - 12/6–12/10 서로 다른 5일의 실제 커밋 및 GitHub 업로드, 공개 사이트 버전 7 배포를 확인했습니다. 패들릿 제출과 LMS 12·13주차 시청은 아직 별도 확인이 필요합니다.

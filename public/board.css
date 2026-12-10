@@ -248,3 +248,30 @@ footer { max-width: 1280px; font-size: 11px; padding: 24px 4%; line-height: 1.9;
   *, *:before, *:after { scroll-behavior: auto !important; transition: none !important; }
 }
  .cover-uploads{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.cover-upload{padding:16px;background:#f1f5ef;border-radius:16px;margin-bottom:16px}.cover-upload h3{margin:0 0 12px}.cover-upload img{display:block;width:100%;height:140px;object-fit:contain;margin-top:12px}.sort-handle{display:block;width:100%;min-height:44px;touch-action:none;cursor:grab;border:0;background:#e6eee6;color:#244f42;font:inherit;font-size:14px}.sort-handle:active{cursor:grabbing}.sorting{opacity:.65}.sort-target{outline:3px solid #397258;outline-offset:3px}
+/* Stable initial slots and compact editor connection. */
+main { display: flow-root; min-height: 100vh; min-height: 100svh; }
+.classroom-bar { display: block; }
+.code-entry>summary { display: none; }
+.code-entry-content { display: grid; grid-template-columns: 1fr minmax(370px,440px); gap: 36px; align-items: center; }
+.classroom-bar.is-student { display: flex; }
+.classroom-bar.is-editor:not(.is-student) { padding: 10px 18px; }
+.is-editor .code-entry>summary { display: list-item; cursor: pointer; font-size: 14px; font-weight: 600; min-height: 44px; align-content: center; }
+.is-editor .code-entry[open]>.code-entry-content { padding: 12px 0; }
+.classroom-bar.attention { outline: 3px solid var(--accent); outline-offset: 3px; }
+.mobile-preview-link { display: none; }
+.export-progress:empty { display: none; }
+.page-chip { white-space: nowrap; }
+@media(max-width:900px) { .code-entry-content { grid-template-columns: 1fr 1fr; gap: 24px; } }
+@media(max-width:760px) {
+ .code-entry-content { grid-template-columns: minmax(0,1fr); gap: 16px; }
+ .classroom-bar.is-student { display: flex; }
+ .mobile-preview-link { display: inline-flex; margin-top: 18px; }
+ .memory-board { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; min-height: 0; padding-top: 10px; }
+ .board-caption { position: static; grid-column: 1/-1; }
+ .board-photo-one,.board-photo-two { position: static; width: 100%; max-width: none; margin: 0; }
+ .board-photo-one img,.board-photo-two img { aspect-ratio: 1; }
+ .board-note { position: static; grid-column: 1/-1; padding: 0 0 0 12px; margin: 4px 0 10px; }
+}
+.page-name-short { display: none; }
+@media(max-width:760px) { .mobile-preview-link { margin: 0 0 14px; } }
+@media(max-width:360px) { .page-name-long { display:none; } .page-name-short { display:inline; } }

@@ -1,0 +1,186 @@
+[
+  {
+    "view": "home",
+    "codeHeight": 137.1875,
+    "how": [
+      "올해 간직하고 싶은\n여섯 순간을 골라요.",
+      "무슨 일이 있었는지,\n어떤 마음이었는지 적어요.",
+      "표지와 편지를 더한 뒤\nPDF 저장 · 선생님께 제출해요."
+    ],
+    "overflow": false,
+    "overlap": 0,
+    "pdfButtons": 0,
+    "width": 1280
+  },
+  {
+    "view": "photos",
+    "codeHeight": 66,
+    "how": [],
+    "overflow": false,
+    "overlap": null,
+    "pdfButtons": 0,
+    "previewError": "",
+    "previewRole": "img",
+    "width": 1280
+  },
+  {
+    "view": "memory",
+    "codeHeight": 66,
+    "how": [],
+    "overflow": false,
+    "overlap": null,
+    "pdfButtons": 0,
+    "previewError": "",
+    "previewRole": "img",
+    "width": 1280
+  },
+  {
+    "view": "cover",
+    "codeHeight": 66,
+    "how": [],
+    "overflow": false,
+    "overlap": null,
+    "pdfButtons": 0,
+    "previewError": "",
+    "previewRole": "img",
+    "width": 1280
+  },
+  {
+    "view": "review",
+    "codeHeight": 66,
+    "how": [],
+    "overflow": false,
+    "overlap": null,
+    "pdfButtons": 1,
+    "previewError": "",
+    "previewRole": "img",
+    "width": 1280
+  },
+  {
+    "view": "home",
+    "codeHeight": 249.375,
+    "how": [
+      "올해 간직하고 싶은 여섯 순간을 골라요.",
+      "무슨 일이 있었는지, 어떤 마음이었는지 적어요.",
+      "표지와 편지를 더한 뒤 PDF 저장 · 선생님께 제출해요."
+    ],
+    "overflow": false,
+    "overlap": 0,
+    "pdfButtons": 0,
+    "width": 390
+  },
+  {
+    "view": "photos",
+    "codeHeight": 66,
+    "how": [],
+    "overflow": false,
+    "overlap": null,
+    "pdfButtons": 0,
+    "previewError": "",
+    "previewRole": "img",
+    "width": 390
+  },
+  {
+    "view": "memory",
+    "codeHeight": 66,
+    "how": [],
+    "overflow": false,
+    "overlap": null,
+    "pdfButtons": 0,
+    "previewError": "",
+    "previewRole": "img",
+    "width": 390
+  },
+  {
+    "view": "cover",
+    "codeHeight": 66,
+    "how": [],
+    "overflow": false,
+    "overlap": null,
+    "pdfButtons": 0,
+    "previewError": "",
+    "previewRole": "img",
+    "width": 390
+  },
+  {
+    "view": "review",
+    "codeHeight": 66,
+    "how": [],
+    "overflow": false,
+    "overlap": null,
+    "pdfButtons": 1,
+    "previewError": "",
+    "previewRole": "img",
+    "width": 390
+  },
+  {
+    "view": "home",
+    "codeHeight": 309.375,
+    "how": [
+      "올해 간직하고 싶은 여섯 순간을 골라요.",
+      "무슨 일이 있었는지, 어떤 마음이었는지 적어요.",
+      "표지와 편지를 더한 뒤 PDF 저장 · 선생님께 제출해요."
+    ],
+    "overflow": false,
+    "overlap": 0,
+    "pdfButtons": 0,
+    "width": 320
+  },
+  {
+    "view": "photos",
+    "codeHeight": 66,
+    "how": [],
+    "overflow": false,
+    "overlap": null,
+    "pdfButtons": 0,
+    "previewError": "",
+    "previewRole": "img",
+    "width": 320
+  },
+  {
+    "view": "memory",
+    "codeHeight": 66,
+    "how": [],
+    "overflow": false,
+    "overlap": null,
+    "pdfButtons": 0,
+    "previewError": "",
+    "previewRole": "img",
+    "width": 320
+  },
+  {
+    "view": "cover",
+    "codeHeight": 66,
+    "how": [],
+    "overflow": false,
+    "overlap": null,
+    "pdfButtons": 0,
+    "previewError": "",
+    "previewRole": "img",
+    "width": 320
+  },
+  {
+    "view": "review",
+    "codeHeight": 66,
+    "how": [],
+    "overflow": false,
+    "overlap": null,
+    "pdfButtons": 1,
+    "previewError": "",
+    "previewRole": "img",
+    "width": 320
+  },
+  {
+    "view": "anonymous-submit",
+    "focused": "student-code",
+    "open": true
+  },
+  {
+    "view": "invalid-code",
+    "message": "I, O, 0, 1은 코드에 없어요. 선생님께 받은 코드의 비슷한 글자를 다시 확인해 주세요."
+  },
+  {
+    "view": "cleared-error",
+    "message": ""
+  }
+]

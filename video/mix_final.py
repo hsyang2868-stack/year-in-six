@@ -7,7 +7,7 @@ from render import HERE, imageio_ffmpeg
 FINAL=HERE/'final'
 BUILD=HERE/'build/final'
 ASSETS=FINAL/'public/assets'
-OUT=HERE/'output/final'
+OUT=HERE/'output/review-final'
 data=json.loads((FINAL/'storyboard.json').read_text(encoding='utf-8'))
 ffmpeg=imageio_ffmpeg.get_ffmpeg_exe()
 report=[]
