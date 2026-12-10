@@ -1,5 +1,7 @@
 # 과제 영상 · 2026-12-10
 
+영상 프로젝트는 자체 의존성과 `tsconfig.json`을 사용합니다. 루트 앱 검사는 영상을 제외하고, GitHub Actions는 영상 의존성을 별도 설치한 뒤 `npx tsc --noEmit -p video/tsconfig.json`도 실행합니다.
+
 ## 5일차 검토 후 수정본 · 최신
 
 - 최신 과정 영상: `output/review-final/process-final.mp4` · 2분 48초.

@@ -23,3 +23,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npx tsc --noEmit
       - run: npm run build
+      - name: Install video dependencies for type checking
+        run: npm ci --prefix video --ignore-scripts --no-audit --no-fund
+      - name: Check video TypeScript
+        run: npx tsc --noEmit -p video/tsconfig.json

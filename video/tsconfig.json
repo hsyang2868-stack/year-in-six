@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "plugins": []
+  },
+  "include": ["final/**/*.tsx", "remotion/**/*.tsx"],
+  "exclude": ["node_modules", "build", "final-bundle", "remotion-bundle"]
+}
