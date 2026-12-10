@@ -26,15 +26,27 @@ export const LIMITS={title:25,body:200,name:20,albumTitle:30};
 export const count=s=>Array.from(s||'').length;
 export const trimTo=(s,n)=>Array.from(s||'').slice(0,n).join('');
 export const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function createAlbum(){return {format:'year-in-six',version:1,title:'나의 반짝이던 순간들',year:2026,name:'',coverIndex:0,memories:QUESTIONS.map(q=>({question:q,title:'',body:'',emotions:[],date:'',photo:null,rotation:0,fit:'contain',positionX:50,positionY:50})),growth:'',letter:'',updatedAt:null};}
+export const photoSlot=()=>({photo:null,rotation:0,fit:'contain',positionX:50,positionY:50});
+export const albumPhotos=a=>[a.frontCover,...a.memories,a.backCover];
+export function moveMemory(a,from,to){if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>5||to>5||from===to)return;const [m]=a.memories.splice(from,1);a.memories.splice(to,0,m);}
+export function createAlbum(){return {format:'year-in-six',version:1,title:'나의 반짝이던 순간들',year:2026,name:'',coverIndex:0,frontCover:photoSlot(),backCover:photoSlot(),memories:QUESTIONS.map(q=>({question:q,title:'',body:'',emotions:[],date:'',...photoSlot()})),growth:'',letter:'',updatedAt:null};}
 export function issues(a){
  const out=[];
+ if(!a.frontCover?.photo)out.push({page:0,label:'앞표지 사진을 골라 주세요.'});
+ if(!a.backCover?.photo)out.push({page:7,label:'뒤표지 사진을 골라 주세요.'});
  if(!a.title.trim())out.push({page:0,label:'표지 제목을 적어 주세요.'});
  if(!a.name.trim())out.push({page:0,label:'이름이나 별명을 적어 주세요.'});
  a.memories.forEach((m,i)=>{if(!m.photo)out.push({page:i+1,label:`기억 ${i+1}의 사진을 골라 주세요.`});if(!m.title.trim())out.push({page:i+1,label:`기억 ${i+1}의 제목을 적어 주세요.`});if(!m.body.trim())out.push({page:i+1,label:`기억 ${i+1}의 이야기를 적어 주세요.`});});
  if(!a.growth.trim())out.push({page:7,label:'올해 성장한 점을 적어 주세요.'});
  if(!a.letter.trim())out.push({page:7,label:'내년의 나에게 편지를 적어 주세요.'});
  return out;
+}
+function normalizePhotoSlot(m){
+ if(!m||typeof m!=='object')throw new Error('사진 형식이 올바르지 않아요.');
+ const p=m.photo;
+ if(p!==null&&(!p||typeof p.data!=='string'||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.data)||p.data.length>16000000||!Number.isInteger(p.width)||!Number.isInteger(p.height)||p.width<1||p.height<1||p.width>10000||p.height>10000))throw new Error('사진 데이터가 올바르지 않아요.');
+ if(![0,90,180,270].includes(m.rotation)||!['contain','cover'].includes(m.fit)||!Number.isFinite(m.positionX)||!Number.isFinite(m.positionY)||m.positionX<0||m.positionX>100||m.positionY<0||m.positionY>100)throw new Error('사진 배치 정보가 올바르지 않아요.');
+ return {rotation:m.rotation,fit:m.fit,positionX:m.positionX,positionY:m.positionY,photo:p?{data:p.data,width:p.width,height:p.height,name:typeof p.name==='string'?p.name.slice(0,100):'사진',...(validDate(p.takenAt)?{takenAt:p.takenAt}:{})}:null};
 }
 export function normalizeAlbum(raw){
  if(!raw||raw.format!=='year-in-six'||raw.version!==1||!Array.isArray(raw.memories)||raw.memories.length!==6)throw new Error('이 웹에서 저장한 작업 파일을 선택해 주세요.');
@@ -44,14 +56,17 @@ export function normalizeAlbum(raw){
  if(!Number.isInteger(raw.coverIndex)||raw.coverIndex<0||raw.coverIndex>5)throw new Error('표지 사진 번호가 올바르지 않아요.');a.coverIndex=raw.coverIndex;
  a.memories=raw.memories.map((m,i)=>{
    if(!m||typeof m!=='object')throw new Error('기억 페이지 형식이 올바르지 않아요.');
-   const p=m.photo;
-   if(p!==null&&(!p||typeof p.data!=='string'||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.data)||p.data.length>16000000||!Number.isInteger(p.width)||!Number.isInteger(p.height)||p.width<1||p.height<1||p.width>10000||p.height>10000))throw new Error('사진 데이터가 올바르지 않아요.');
-   if(![0,90,180,270].includes(m.rotation)||!['contain','cover'].includes(m.fit)||!Number.isFinite(m.positionX)||!Number.isFinite(m.positionY)||m.positionX<0||m.positionX>100||m.positionY<0||m.positionY>100)throw new Error('사진 배치 정보가 올바르지 않아요.');
+   const slot=normalizePhotoSlot(m);
    const emotions=memoryEmotions(m);
    if(!QUESTIONS.includes(m.question)||!Array.isArray(emotions)||emotions.length>EMOTIONS.length||emotions.some(v=>!EMOTIONS.includes(v)))throw new Error('질문이나 감정 정보가 올바르지 않아요.');
    if(m.date!==undefined&&m.date!==''&&!validDate(m.date))throw new Error('기억의 날짜가 올바르지 않아요.');
-   return {...a.memories[i],question:m.question,title:str(m.title,25),body:str(m.body,200),emotions:[...new Set(emotions)],date:m.date||'',rotation:m.rotation,fit:m.fit,positionX:m.positionX,positionY:m.positionY,photo:p?{data:p.data,width:p.width,height:p.height,name:typeof p.name==='string'?p.name.slice(0,100):'사진',...(validDate(p.takenAt)?{takenAt:p.takenAt}:{})}:null};
- });a.updatedAt=typeof raw.updatedAt==='string'?raw.updatedAt:null;if(typeof raw.studentId==='string'&&/^[a-f0-9-]{36}$/.test(raw.studentId))a.studentId=raw.studentId;return a;
+   return {...a.memories[i],question:m.question,title:str(m.title,25),body:str(m.body,200),emotions:[...new Set(emotions)],date:m.date||'',...slot};
+ });
+ for(const key of ['frontCover','backCover']){
+  const slot=raw[key]===undefined?(key==='frontCover'?a.memories[a.coverIndex]:photoSlot()):raw[key];
+  a[key]=normalizePhotoSlot(slot);
+ }
+ a.updatedAt=typeof raw.updatedAt==='string'?raw.updatedAt:null;if(typeof raw.studentId==='string'&&/^[a-f0-9-]{36}$/.test(raw.studentId))a.studentId=raw.studentId;return a;
 }
 export function swapMemory(a,from,to){if(from===to||from<0||to<0||from>5||to>5)return;[a.memories[from],a.memories[to]]=[a.memories[to],a.memories[from]];if(a.coverIndex===from)a.coverIndex=to;else if(a.coverIndex===to)a.coverIndex=from;}
 export function wrapText(ctx,text,maxWidth){

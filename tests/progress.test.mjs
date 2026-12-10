@@ -5,10 +5,11 @@ import {albumProgress,memoryState} from '../public/progress.js';
 
 test('progress counts complete stories, optional feelings do not block completion',()=>{
  const album=createAlbum();let progress=albumProgress(album);assert.equal(progress.done,0);assert.equal(progress.next.page,1);
+ album.frontCover.photo={};album.backCover.photo={};
  album.memories.forEach(m=>{m.photo={};m.title='제목';m.body='   ';});
- progress=albumProgress(album);assert.equal(progress.photos,6);assert.equal(progress.stories,0);assert.equal(progress.next.page,1);
+ progress=albumProgress(album);assert.equal(progress.photos,8);assert.equal(progress.stories,0);assert.equal(progress.next.page,1);
  album.memories.forEach(m=>m.body='이야기');album.name='학생';album.growth='배운 점';
- progress=albumProgress(album);assert.equal(progress.done,14);assert.equal(progress.next.page,7);
+ progress=albumProgress(album);assert.equal(progress.done,16);assert.equal(progress.next.page,7);
  album.letter='응원';progress=albumProgress(album);assert.equal(progress.done,progress.total);assert.equal(progress.next,null);
  album.name=' ';assert.equal(albumProgress(album).next.page,0);
 });

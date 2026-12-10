@@ -9,7 +9,7 @@
 
 12/7 학급 제출 기능부터 Vinext 기반 서버를 사용합니다. 편집기 소스는 public/, 서버 API는 lib/classroom.mjs와 app/api/[...path]/route.ts입니다. .openai/hosting.json은 D1 DB, R2 BUCKET 바인딩을 선언하며 static 설정은 사용하지 않습니다. Sites 배포는 dist/server/index.js와 dist/client를 사용하고, 생성된 drizzle 마이그레이션을 운영 DB에 적용합니다.
 
-운영 환경의 TEACHER_EMAILS는 허용된 교사 이메일 목록이며 Sites의 비밀 환경 설정으로 관리합니다. 소스와 클라이언트 번들에 관리자 비밀번호·키를 넣지 않습니다. 교사 신원은 Sites의 Sign in with ChatGPT를 사용하고 학급 소유권은 신원 ID로 검사합니다. 학생은 별도 계정 없이 해시로 보관한 무작위 개인 코드로 접속합니다.
+운영 환경의 TEACHER_EMAILS는 허용된 교사 이메일 목록이며 Sites의 비밀 환경 설정으로 관리합니다. 소스와 클라이언트 번들에 관리자 비밀번호·키를 넣지 않습니다. 교사 신원은 Sites의 Sign in with ChatGPT를 사용하고 학급 소유권은 신원 ID로 검사합니다. 학생은 별도 계정 없이 무작위 개인 코드로 접속합니다. 로그인 확인에는 SHA-256 해시를 사용하고, 교사의 코드 재조회를 위해 AES-GCM 암호문을 보관합니다. STUDENT_CODE_KEY는 32바이트 키의 64자리 hex이며 Sites 비밀 환경 설정에 저장합니다. 기존 키를 변경하면 기존 암호문을 읽을 수 없으므로 보존해야 합니다. 기존 해시 전용 학생은 재발급 전까지 코드 재조회만 지원되지 않습니다.
 
 ## 로컬 개발
 
@@ -20,6 +20,8 @@
 ```
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_dizzy_the_enforcers.sql
 ```
+
+추가 마이그레이션 drizzle/0001_student_code_display.sql도 같은 명령으로 적용합니다. .dev.vars에 로컬 전용 STUDENT_CODE_KEY를 설정합니다.
 
 4. npm run dev. 기본 주소 http://127.0.0.1:5173 에서 ‘교사 자료함’ 링크를 눌러 개발용 로그인을 사용합니다. 모의 로그인은 배포에 포함하지 않습니다.
 

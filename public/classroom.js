@@ -1,4 +1,4 @@
-import {escapeHTML as e} from './core.js';
+import {albumPhotos,escapeHTML as e} from './core.js';
 export async function api(path,options={}){
  let response;try{response=await fetch('/api/'+path,{credentials:'same-origin',...options,headers:{'X-Album-Request':'1',...(typeof options.body==='string'?{'Content-Type':'application/json'}:{}),...options.headers}});}catch{throw Object.assign(Error('인터넷 연결을 확인한 뒤 다시 시도해 주세요. 이 기기의 작업은 그대로 남아 있어요.'),{network:true});}
  let data;try{data=await response.json();}catch{throw Error('제출함에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');}
@@ -16,15 +16,15 @@ export async function mountClassroom(options){callbacks=options;document.querySe
 }
 export function setSubmitted(time){submittedAt=time;draw();}
 export async function sendSubmission(album,pdf,onProgress){
- const manifest=structuredClone(album);for(const m of manifest.memories)delete m.photo.data;
+ const manifest=structuredClone(album);for(const m of albumPhotos(manifest))delete m.photo.data;
  const {id}=await api('student/submissions',{method:'POST',body:JSON.stringify(manifest)});
  try{
-  for(let i=0;i<6;i++){
-   onProgress(`사진 ${i+1} / 6장 보내는 중…`);let blob;
-   const p=album.memories[i].photo;
+  for(let i=0;i<8;i++){
+   onProgress(`사진 ${i+1} / 8장 보내는 중…`);let blob;
+   const p=albumPhotos(album)[i].photo;
    if(p.data.startsWith('data:image/jpeg;'))blob=await (await fetch(p.data)).blob();
    else{const img=new Image();img.src=p.data;await img.decode();const c=document.createElement('canvas');c.width=p.width;c.height=p.height;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0);blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.94));}
-   await api(`student/submissions/${id}/files/photo-${i}`,{method:'PUT',body:blob});
+   await api(`student/submissions/${id}/files/${i===0?'front-cover':i===7?'back-cover':'photo-'+(i-1)}`,{method:'PUT',body:blob});
   }
   onProgress('완성 PDF 보내는 중…');await api(`student/submissions/${id}/files/pdf`,{method:'PUT',body:pdf});onProgress('제출 확인 중…');let result;try{result=await api(`student/submissions/${id}/complete`,{method:'POST',body:'{}'});}catch(error){if(!error.network)throw error;onProgress('제출 결과를 다시 확인하고 있어요…');result=await api(`student/submissions/${id}/complete`,{method:'POST',body:'{}'});}setSubmitted(result.submittedAt);return result;
  }catch(error){await api(`student/submissions/${id}`,{method:'DELETE',body:'{}'}).catch(()=>{});throw error;}

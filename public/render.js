@@ -22,10 +22,10 @@ export async function renderPage(album,index,pixels=1240){
  await ensureFont();const canvas=document.createElement('canvas');canvas.width=canvas.height=pixels;const c=canvas.getContext('2d',{alpha:false});c.scale(pixels/1000,pixels/1000);c.textBaseline='top';c.fillStyle=paper;c.fillRect(0,0,1000,1000);
  if(index===0){
   c.fillStyle=ink;c.fillRect(0,0,1000,1000);text(c,`${album.year} · MY YEAR IN SIX MEMORIES`,70,66,18,'#d8e2d8',500);flower(c,900,80,27);
-  c.save();c.translate(500,390);c.rotate(-.035);c.fillStyle=paper;c.fillRect(-340,-240,680,540);await photo(c,album.memories[album.coverIndex],-318,-218,636,452);text(c,'여섯 장의 사진, 하나뿐인 나의 이야기',-289,258,18,ink);c.restore();
+  c.save();c.translate(500,390);c.rotate(-.035);c.fillStyle=paper;c.fillRect(-340,-240,680,540);await photo(c,album.frontCover,-318,-218,636,452);text(c,'여섯 장의 사진, 하나뿐인 나의 이야기',-289,258,18,ink);c.restore();
   paragraph(c,album.title||'나의 반짝이던 순간들',70,740,860,48,65,2,'#fffef9');text(c,album.name?`${album.name}의 한 해`:'나의 한 해',73,913,23,'#e7c8ac');
  }else if(index===7){
-  text(c,'A LETTER TO MY FUTURE SELF',70,65,18,muted,500);flower(c,900,85,26);text(c,'조금 더 자란 나에게',70,136,46,ink,700);
+  await photo(c,album.backCover,70,35,860,170);text(c,'조금 더 자란 나에게',70,211,23,ink,700);
   c.fillStyle='#eef1e9';c.fillRect(70,240,860,286);text(c,'올해, 나는 이렇게 자랐어요',100,269,24,ink,700);fitted(c,album.growth||'올해 새롭게 알게 된 나의 모습을 적어 보세요.',100,324,800,180,22);
   c.fillStyle='#f8ece1';c.fillRect(70,556,860,300);text(c,'내년의 나에게 보내는 편지',100,587,24,ink,700);fitted(c,album.letter||'내년의 나에게 전하고 싶은 말을 적어 보세요.',100,642,800,190,22);
   text(c,album.name?`${album.year}년의 ${album.name}가`:`${album.year}년의 내가`,70,918,20,muted);text(c,'08',900,923,17,muted);
