@@ -1,5 +1,7 @@
 # 올해의 나 · 여섯 장의 기억
 
+[과제 체크리스트](CHECKLIST.md) · [패들렛 제출 글](PADLET_SUBMISSION.md) · [최신 영상 안내](video/README.md)
+
 초등 고학년이 표지 사진 2장과 기억 사진 6장, 회고를 넣어 210×210mm, 8쪽 PDF를 만드는 웹입니다. 편집 작업은 브라우저에 저장하며, 학생 개인 코드로 완성본을 제출하면 교사 전용 자료함에서 사진·글·감정을 모아봅니다.
 
 - 공개 웹: https://year-in-six-2026-memories.bronze-basil-7835.chatgpt.site
