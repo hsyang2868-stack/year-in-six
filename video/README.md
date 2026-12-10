@@ -1,6 +1,30 @@
-# 과제 영상 · 2026-12-09
+# 과제 영상 · 2026-12-10
 
-## Remotion 버전 · 현재 제출 후보
+## 5일차 최종 제작본
+
+- 과정 영상: `output/final/process-final.mp4` · 2분 48초. 실제 요청문, 수정 전후 비교 3건, 12/9 디자인 개선, 학교 사용 후 12/10 수정, 확인한 검증 범위와 남은 실기 확인을 담습니다.
+- 트레일러: `output/final/trailer-final.mp4` · 45초. 첫 7초에 초등 고학년 대상과 8쪽 회고 앨범의 장점을 소개합니다. 마지막에 실제 공개 앱 주소를 표시합니다.
+- 사람이 읽을 대본: `final/script.md`. 원본 장면 정의는 `prepare_final.py`, 생성된 타임라인과 자막은 `final/scenes.json`, 외부 한국어 자막은 `output/final/*.ko.srt`입니다.
+- Remotion React 영상 코드: `final/index.tsx`. 제목·전후 비교·스크린샷·자막·음악·음성·애니메이션을 코드로 구성합니다. 과거 영상 4개는 보존합니다.
+- 한국어 내레이션은 현재 Windows에 설치된 Microsoft Heami 음성으로 로컬 합성합니다. 사람의 녹음이나 사용자의 실제 목소리가 아닙니다. `narrate-final.ps1`은 설치된 OneCore 토큰을 읽기만 하며 레지스트리나 시스템 설정을 바꾸지 않습니다.
+- `mix_final.py`는 말소리를 -18 LUFS 목표로 정규화하고 장면 길이에 맞게 조정합니다. 자막은 조정 후 문장별 WAV 길이에 맞춰 표시합니다. 배경음은 기존 코드가 합성한 선율을 작은 볼륨으로 사용합니다.
+- 새 12/10 캡처는 실제 로컬 앱과 예시 앨범입니다. 교사 화면의 15명·90장은 기존 6장 제출판의 가상 자료이며, 최종 자동 검사 15명·120장의 결과와 구분해 표시합니다. 실제 학교 사용은 사용자의 보고에 근거하며, 학교 수업을 촬영한 것처럼 연출하지 않습니다.
+- 두 최종 MP4는 전체 디코딩, 1920×1080·24fps·AAC·길이, 자막 시간과 음량 검사에 통과했습니다. 인코딩 후 18장면의 추출 프레임을 시각 검토했습니다. 실제 플레이어에서 전 구간 시청·청취한 검수와는 구분하며, 재생하면서 합성음성의 말투와 속도는 사용자가 최종 확인할 수 있습니다. 기존 영상 4개의 바이트는 그대로 보존했습니다.
+
+기존 Python 의존성과 `video/node_modules`를 준비한 뒤 저장소 루트에서 실행합니다. 한국어 Heami 음성이 설치된 Windows가 필요합니다.
+
+```powershell
+python video/prepare_final.py
+pwsh -File video/narrate-final.ps1
+python video/mix_final.py
+node video/render-final.mjs --preview
+node video/render-final.mjs --render-only
+python video/verify_final.py
+```
+
+`--preview`는 모든 장면의 PNG만 생성합니다. `--render-only`는 MP4만 생성하고, 인자를 생략하면 둘 다 생성합니다. 마지막에 `process` 또는 `trailer`를 덧붙이면 한 편만 렌더링합니다. 말의 일부만 바꿨다면 `narrate-final.ps1 -Only process-10`처럼 해당 장면의 음성만 다시 생성할 수 있습니다. 최종 재생·시각 검수 범위는 WORKLOG.md와 `output/final/validation.json`에서 확인합니다.
+
+## 4일차 Remotion 초안 · 보존
 
 두 영상은 **4일차까지의 초안**입니다. 5일차 최종 검수·수정까지 끝낸 뒤 최신 디자인과 최종 결과를 반영하고 한국어 내레이션을 추가해 최종본을 확정할 예정입니다. 12/9에 추가한 기억 기록실 디자인의 전후 캡처는 `screenshots/2026-12-09-design-*.jpg`에 있으며 현재 MP4에는 아직 반영하지 않았습니다.
 

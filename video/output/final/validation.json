@@ -1,0 +1,58 @@
+{
+  "final_videos": [
+    {
+      "file": "process-final.mp4",
+      "seconds": 168.0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "audio": "AAC Korean synthetic narration + original synthesized music",
+      "full_decode": "passed",
+      "subtitles": "burned in and external Korean SRT",
+      "mean_volume_db": -21.4,
+      "peak_volume_db": -5.0,
+      "sampled_scenes": 12,
+      "sha256": "d2dab0859182565d6372b833133c6bd85e96f92b52823292b7d775f6c7d06e5f",
+      "size_bytes": 11841940
+    },
+    {
+      "file": "trailer-final.mp4",
+      "seconds": 45.01,
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "audio": "AAC Korean synthetic narration + original synthesized music",
+      "full_decode": "passed",
+      "subtitles": "burned in and external Korean SRT",
+      "mean_volume_db": -21.6,
+      "peak_volume_db": -5.0,
+      "sampled_scenes": 6,
+      "sha256": "510573ee3a78fa12ada1574541efbbd3bd4fd4686dfeca87c10c65223a48d4bc",
+      "size_bytes": 3553342
+    }
+  ],
+  "preserved_drafts": [
+    {
+      "file": "video/output/process.mp4",
+      "unchanged": true,
+      "sha256": "87fe1b2acbdd9b6011262c436bc03f4ea3df64898c975f1e018bfca78bd90c79"
+    },
+    {
+      "file": "video/output/trailer.mp4",
+      "unchanged": true,
+      "sha256": "259a96f3a96abc78c1c7912ad4074af509aee8d95128ad916094a2061e6740cc"
+    },
+    {
+      "file": "video/output/remotion/process-remotion.mp4",
+      "unchanged": true,
+      "sha256": "4a250bed377689f3bf251024b314c46e27b195a633db6c23e8249a3c3fe1645c"
+    },
+    {
+      "file": "video/output/remotion/trailer-remotion.mp4",
+      "unchanged": true,
+      "sha256": "67f51d9d836e59fd04fe492309de2019e44f27060b80829af7aa46360f9c7578"
+    }
+  ],
+  "visual_review": "See contact sheets and individual encoded scene frames; manual inspection recorded in WORKLOG.md",
+  "actual_school_students_in_video": false
+}

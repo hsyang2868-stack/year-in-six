@@ -62,3 +62,5 @@ dist/
 /video/.tools/
 /video/public/
 /video/remotion-bundle/
+/video/final/public/
+/video/final-bundle/
